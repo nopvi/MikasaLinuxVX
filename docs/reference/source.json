@@ -1,0 +1,31 @@
+{
+  "url": "https://nopvi.github.io/rootfs/",
+  "sha256": "422bb681c1d3e567cb6f945de7ddf01d05586030e99ca7b0cda32286108eb8c0",
+  "release": "rootfs-2026.12.14-1821",
+  "font_stack": [
+    "SF Pro Display",
+    "SF Pro Text",
+    "Inter",
+    "Segoe UI",
+    "Roboto"
+  ],
+  "wallpaper_position": "center 18%",
+  "distro_icons": [
+    "debian",
+    "ubuntu",
+    "kalilinux",
+    "parrotsecurity",
+    "archlinux",
+    "manjaro",
+    "voidlinux",
+    "gentoo",
+    "fedora",
+    "almalinux",
+    "rockylinux",
+    "centos",
+    "opensuse",
+    "oracle",
+    "alpinelinux",
+    "linux"
+  ]
+}

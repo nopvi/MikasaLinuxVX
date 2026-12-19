@@ -1,0 +1,173 @@
+{
+  "debian": {
+    "label": "Debian",
+    "family": "Debian",
+    "base": "debian:bookworm-slim",
+    "pkg": "apt",
+    "svg": "debian",
+    "grad": "linear-gradient(135deg, #e11d48, #9f1239)",
+    "chart": "#ff375f"
+  },
+  "debian-sid": {
+    "label": "Debian Sid",
+    "family": "Debian",
+    "base": "debian:sid-slim",
+    "pkg": "apt",
+    "svg": "debian",
+    "grad": "linear-gradient(135deg, #fb7185, #be123c)",
+    "chart": "#ff6482"
+  },
+  "ubuntu": {
+    "label": "Ubuntu",
+    "family": "Debian",
+    "base": "ubuntu:24.04",
+    "pkg": "apt",
+    "svg": "ubuntu",
+    "grad": "linear-gradient(135deg, #ff6b2b, #c2410c)",
+    "chart": "#ff9f0a"
+  },
+  "ubuntu-lts": {
+    "label": "Ubuntu LTS",
+    "family": "Debian",
+    "base": "ubuntu:22.04",
+    "pkg": "apt",
+    "svg": "ubuntu",
+    "grad": "linear-gradient(135deg, #f97316, #b45309)",
+    "chart": "#ffb340"
+  },
+  "kali": {
+    "label": "Kali Linux",
+    "family": "Security",
+    "base": "kalilinux/kali-rolling",
+    "pkg": "apt",
+    "svg": "kalilinux",
+    "grad": "linear-gradient(135deg, #0a84ff, #1d4ed8)",
+    "chart": "#0a84ff"
+  },
+  "parrot": {
+    "label": "Parrot OS",
+    "family": "Security",
+    "base": "parrotsec/core",
+    "pkg": "apt",
+    "svg": "parrotsecurity",
+    "grad": "linear-gradient(135deg, #00c7be, #0f766e)",
+    "chart": "#00c7be"
+  },
+  "arch": {
+    "label": "Arch Linux ARM",
+    "family": "Arch",
+    "base": "menci/archlinuxarm:base",
+    "pkg": "pacman",
+    "svg": "archlinux",
+    "grad": "linear-gradient(135deg, #32ade6, #0284c7)",
+    "chart": "#32ade6"
+  },
+  "manjaro": {
+    "label": "Manjaro",
+    "family": "Arch",
+    "base": "manjarolinux/base",
+    "pkg": "pacman",
+    "svg": "manjaro",
+    "grad": "linear-gradient(135deg, #30d158, #15803d)",
+    "chart": "#30d158"
+  },
+  "void": {
+    "label": "Void Linux",
+    "family": "Independent",
+    "base": "ghcr.io/void-linux/void-musl-full:latest",
+    "pkg": "xbps",
+    "svg": "voidlinux",
+    "grad": "linear-gradient(135deg, #22c55e, #14532d)",
+    "chart": "#34c759"
+  },
+  "gentoo": {
+    "label": "Gentoo",
+    "family": "Independent",
+    "base": "gentoo/stage3:arm64-openrc",
+    "pkg": "emerge",
+    "svg": "gentoo",
+    "grad": "linear-gradient(135deg, #bf5af2, #5e5ce6)",
+    "chart": "#bf5af2"
+  },
+  "fedora": {
+    "label": "Fedora",
+    "family": "RPM",
+    "base": "fedora:latest",
+    "pkg": "dnf",
+    "svg": "fedora",
+    "grad": "linear-gradient(135deg, #3b82f6, #1e40af)",
+    "chart": "#64d2ff"
+  },
+  "almalinux": {
+    "label": "AlmaLinux",
+    "family": "RPM",
+    "base": "almalinux:9-minimal",
+    "pkg": "dnf",
+    "svg": "almalinux",
+    "grad": "linear-gradient(135deg, #06b6d4, #2563eb)",
+    "chart": "#5ac8fa"
+  },
+  "rockylinux": {
+    "label": "Rocky Linux",
+    "family": "RPM",
+    "base": "rockylinux:9-minimal",
+    "pkg": "dnf",
+    "svg": "rockylinux",
+    "grad": "linear-gradient(135deg, #10b981, #047857)",
+    "chart": "#30d158"
+  },
+  "centos": {
+    "label": "CentOS Stream",
+    "family": "RPM",
+    "base": "quay.io/centos/centos:stream9-minimal",
+    "pkg": "dnf",
+    "svg": "centos",
+    "grad": "linear-gradient(135deg, #a855f7, #6d28d9)",
+    "chart": "#af52de"
+  },
+  "opensuse": {
+    "label": "openSUSE TW",
+    "family": "SUSE",
+    "base": "opensuse/tumbleweed:latest",
+    "pkg": "zypper",
+    "svg": "opensuse",
+    "grad": "linear-gradient(135deg, #84cc16, #3f6212)",
+    "chart": "#a8e05f"
+  },
+  "opensuse-leap": {
+    "label": "openSUSE Leap",
+    "family": "SUSE",
+    "base": "opensuse/leap:15.6",
+    "pkg": "zypper",
+    "svg": "opensuse",
+    "grad": "linear-gradient(135deg, #65a30d, #166534)",
+    "chart": "#73ba25"
+  },
+  "oraclelinux": {
+    "label": "Oracle Linux",
+    "family": "RPM",
+    "base": "oraclelinux:9-slim",
+    "pkg": "dnf",
+    "svg": "oracle",
+    "grad": "linear-gradient(135deg, #ff453a, #b91c1c)",
+    "chart": "#ff453a"
+  },
+  "alpine": {
+    "label": "Alpine Linux",
+    "family": "Minimal",
+    "base": "alpine:latest",
+    "pkg": "apk",
+    "svg": "alpinelinux",
+    "grad": "linear-gradient(135deg, #0d597f, #0284c7)",
+    "chart": "#0d597f"
+  },
+  "busybox": {
+    "label": "BusyBox",
+    "family": "Minimal",
+    "base": "busybox:musl",
+    "pkg": "none",
+    "svg": "linux",
+    "grad": "linear-gradient(135deg, #636366, #2c2c2e)",
+    "chart": "#8e8e93"
+  }
+}

@@ -1,0 +1,11 @@
+<resources>
+    <style name="Theme.Mikasa" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:statusBarColor">#120d12</item>
+        <item name="android:navigationBarColor">#120d12</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:colorAccent">#e05294</item>
+        <item name="android:windowBackground">#120d12</item>
+    </style>
+</resources>

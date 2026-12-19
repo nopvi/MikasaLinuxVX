@@ -1,0 +1,81 @@
+name: Android build
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+          log-accepted-android-sdk-licenses: false
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Install Android toolchain
+        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0' 'ndk;27.2.12479018'
+      - name: Build APK and verify
+        run: |
+          python3 -m unittest discover -s tools -p 'test_*.py'
+          ./gradlew assembleDebug :app:assembleDebugAndroidTest testDebugUnitTest lintDebug --stacktrace
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verification-reports
+          path: |
+            **/build/reports/tests/
+            **/build/reports/lint-results-debug.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MikasaLinuxVX-debug
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MikasaLinuxVX-test
+          path: app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+          if-no-files-found: error
+  device-check:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: MikasaLinuxVX-debug
+          path: device-apks/app
+      - uses: actions/download-artifact@v4
+        with:
+          name: MikasaLinuxVX-test
+          path: device-apks/test
+      - name: Enable KVM access
+        run: |
+          sudo chmod 666 /dev/kvm
+      - name: Exercise native UI and PTY on Android 35
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash tools/device-check.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-device-results
+          path: device-results/
