@@ -45,6 +45,7 @@ fun MikasaApp(repo: AppRepository) {
     LaunchedEffect(message) { if (message != null) { delay(6500); repo.message.value = null } }
     MikasaTheme(appearance) {
         val c = LocalWebColors.current
+        val donateUnavailable = tr("Cannot open Saweria. Please install a browser.", "Tidak dapat membuka Saweria. Pasang browser terlebih dahulu.")
         Wallpaper {
             Column(Modifier.widthIn(max = 1152.dp).fillMaxSize().safeDrawingPadding().imePadding().align(Alignment.TopCenter)) {
                 Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 12.dp).height(56.dp).glass(50f, nav = true).padding(horizontal = 12.dp),
@@ -52,6 +53,10 @@ fun MikasaApp(repo: AppRepository) {
                     Image(painterResource(R.drawable.mikasa_logo), "MikasaLinux", Modifier.size(32.dp).clip(RoundedCornerShape(26)).clickable { navigate("Home") })
                     Txt("MikasaLinux", Modifier.weight(1f).clickable { navigate("Home") }, size = 14, weight = FontWeight.SemiBold, maxLines = 1)
                     IconButton("telegram", "Telegram @nopsgsi", onClick = { runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://t.me/nopsgsi"))) } })
+                    IconButton("hand-heart", tr("Donate via Saweria", "Donasi lewat Saweria"), onClick = {
+                        runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://saweria.co/Apheyfzl"))) }
+                            .onFailure { repo.tell(donateUnavailable) }
+                    })
                     IconButton(if (appearance.dark) "sun" else "moon", tr("Toggle theme", "Ganti tema"), onClick = { repo.preferences.update { it.copy(dark = !it.dark) } })
                     IconButton("menu", tr("Navigation menu", "Menu navigasi"), selected = menu, onClick = { menu = !menu })
                 }

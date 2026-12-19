@@ -10,10 +10,10 @@ Captured from the native app on Android 15. Select a screenshot to view it at fu
 
 ## Install
 
-Download `MikasaLinuxVX-1.0.0.apk` and its checksum file from [Releases](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fnopvi%2FMikasaLinuxVX%2Freleases%2Flatest), then verify before installing:
+Download `MikasaLinuxVX-1.0.1.apk` and its checksum file from [Releases](https://github.com/nopvi/MikasaLinuxVX/releases/latest), then verify before installing:
 
 ```sh
-sha256sum -c MikasaLinuxVX-1.0.0.apk.sha256
+sha256sum -c MikasaLinuxVX-1.0.1.apk.sha256
 ```
 
 The release APK uses its own signing certificate. If you previously installed a debug build, back up your downloads before uninstalling it; installed containers in `/data/local/linux_rootfs` are kept separate from the app data.
