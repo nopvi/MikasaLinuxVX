@@ -1,5 +1,13 @@
 MikasaLinuxVX is a native Kotlin and Jetpack Compose app for browsing, downloading, verifying, and running Linux distributions from the [nopvi/rootfs](https://www.google.com/search?q=https%3A%2F%2Fnopvi.github.io%2Frootfs%2F) catalog inside a chroot on Android. There is no WebView. Terminal rendering runs on an Android Canvas backed by Termux's VT/ANSI parser and a JNI PTY.
 
+## Preview
+
+Captured from the native app on Android 15. Select a screenshot to view it at full size.
+
+| Dashboard | Distro hub | Terminal |
+| :---: | :---: | :---: |
+| [<img src="docs/screenshots/dashboard.png" alt="MikasaLinuxVX dashboard with release details and download shortcuts" width="240">](docs/screenshots/dashboard.png) | [<img src="docs/screenshots/catalog.png" alt="Distro search showing the Alpine Linux rootfs" width="240">](docs/screenshots/catalog.png) | [<img src="docs/screenshots/terminal.png" alt="Native terminal running an Android shell with extra keys" width="240">](docs/screenshots/terminal.png) |
+
 ## Install
 
 Download `MikasaLinuxVX-1.0.0.apk` and its checksum file from [Releases](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fnopvi%2FMikasaLinuxVX%2Freleases%2Flatest), then verify before installing:
