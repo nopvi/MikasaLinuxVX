@@ -1,0 +1,51 @@
+Categories:
+  - Development
+  - System
+License: GPL-3.0-only
+AuthorName: nopvi
+WebSite: https://github.com/nopvi/MikasaLinuxVX
+SourceCode: https://github.com/nopvi/MikasaLinuxVX
+IssueTracker: https://github.com/nopvi/MikasaLinuxVX/issues
+Changelog: https://github.com/nopvi/MikasaLinuxVX/releases
+Donate: https://saweria.co/Apheyfzl
+
+AutoName: MikasaLinux
+
+RepoType: git
+Repo: https://github.com/nopvi/MikasaLinuxVX.git
+
+Builds:
+  - versionName: 1.0.2
+    versionCode: 3
+    commit: v1.0.2
+    subdir: app
+    sudo:
+      - apt-get update
+      - apt-get install -y openjdk-21-jdk-headless
+      - update-java-alternatives --set java-1.21.0-openjdk-amd64
+    gradle:
+      - fdroid
+    rm:
+      - app/src/standard
+      - docs/screenshots
+      - docs/reference
+      - tools/sync_reference.py
+    ndk: 27.2.12479018
+
+MaintainerNotes: |-
+  Proposed recipe for the fdroid artwork flavor. It uses original GPL
+  artwork, distro initials and Lucide's ISC send icon for the Telegram link.
+  Imported artwork and screenshots are removed from the source build before
+  scanning. No private signing configuration is needed for release builds.
+  English and Indonesian descriptions and an original store icon are in
+  Fastlane metadata.
+  Donation ownership is documented upstream in .github/FUNDING.yml.
+
+  Verify the recipe with fdroid build in the official buildserver.
+  The JNI PTY is built from vendored source. The zstd-jni AAR is fetched from
+  Maven Central and its source/license provenance still needs scanner review.
+
+AutoUpdateMode: Version v%v
+UpdateCheckMode: Tags ^v[0-9]+\.[0-9]+\.[0-9]+$
+CurrentVersion: 1.0.2
+CurrentVersionCode: 3

@@ -14,6 +14,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -31,6 +32,7 @@ fun MikasaApp(repo: AppRepository) {
     var menu by rememberSaveable { mutableStateOf(false) }
     var detail by remember { mutableStateOf<Distro?>(null) }
     val message by repo.message.collectAsState()
+    val pendingDownload by repo.pendingDownload.collectAsState()
     val context = LocalContext.current
     SideEffect {
         (context as? Activity)?.let { activity ->
@@ -50,7 +52,7 @@ fun MikasaApp(repo: AppRepository) {
             Column(Modifier.widthIn(max = 1152.dp).fillMaxSize().safeDrawingPadding().imePadding().align(Alignment.TopCenter)) {
                 Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 12.dp).height(56.dp).glass(50f, nav = true).padding(horizontal = 12.dp),
                     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Image(painterResource(R.drawable.mikasa_logo), "MikasaLinux", Modifier.size(32.dp).clip(RoundedCornerShape(26)).clickable { navigate("Home") })
+                    Image(painterResource(R.drawable.ic_mikasa_logo), "MikasaLinux", Modifier.size(32.dp).clip(RoundedCornerShape(26)).clickable { navigate("Home") }, colorFilter = ColorFilter.tint(c.text))
                     Txt("MikasaLinux", Modifier.weight(1f).clickable { navigate("Home") }, size = 14, weight = FontWeight.SemiBold, maxLines = 1)
                     IconButton("telegram", "Telegram @nopsgsi", onClick = { runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://t.me/nopsgsi"))) } })
                     IconButton("hand-heart", tr("Donate via Saweria", "Donasi lewat Saweria"), onClick = {
@@ -98,6 +100,7 @@ fun MikasaApp(repo: AppRepository) {
                 }
             }
             detail?.let { DistroDetails(it, repo) { detail = null } }
+            pendingDownload?.let { RootfsDownloadConfirmation(it, repo::confirmDownload, repo::dismissDownload) }
         }
     }
 }

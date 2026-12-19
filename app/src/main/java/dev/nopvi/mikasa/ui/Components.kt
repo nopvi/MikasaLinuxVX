@@ -34,6 +34,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.nopvi.mikasa.R
+import dev.nopvi.mikasa.BuildConfig
 import dev.nopvi.mikasa.data.Distro
 import dev.nopvi.mikasa.engine.Transfer
 import dev.nopvi.mikasa.engine.TransferPhase
@@ -117,7 +118,9 @@ fun DistroIcon(d: Distro, size: Int = 56) {
     Box(Modifier.size(size.dp).clip(RoundedCornerShape(26)).background(Brush.linearGradient(colors))
         .background(Brush.verticalGradient(listOf(Color.White.copy(alpha = .22f), Color.White.copy(alpha = .03f), Color.Black.copy(alpha = .08f))))
         .border(1.dp, Color.White.copy(alpha = .18f), RoundedCornerShape(26)).padding((size * 3f / 14f).dp), contentAlignment = Alignment.Center) {
-        Glyph(d.meta.icon, Modifier.fillMaxSize(), Color.White)
+        if (BuildConfig.FOSS_ARTWORK) {
+            Txt(d.id.take(2).uppercase(Locale.ROOT), size = size / 3, color = Color.White, weight = FontWeight.Bold, mono = true, maxLines = 1)
+        } else Glyph(d.meta.icon, Modifier.fillMaxSize(), Color.White)
     }
 }
 @Composable

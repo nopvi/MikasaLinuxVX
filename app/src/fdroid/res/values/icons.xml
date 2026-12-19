@@ -1,0 +1,3 @@
+<resources>
+    <item name="ic_telegram" type="drawable">@drawable/ic_send</item>
+</resources>

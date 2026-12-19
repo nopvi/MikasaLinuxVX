@@ -32,12 +32,23 @@ android {
         applicationId = "dev.nopvi.mikasa"
         minSdk = 26
         targetSdk = 35
-        versionCode = 2
-        versionName = "1.0.1"
+        versionCode = 3
+        versionName = "1.0.2"
         ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildFeatures { compose = true; buildConfig = true }
+    flavorDimensions += "artwork"
+    productFlavors {
+        create("standard") {
+            dimension = "artwork"
+            buildConfigField("boolean", "FOSS_ARTWORK", "false")
+        }
+        create("fdroid") {
+            dimension = "artwork"
+            buildConfigField("boolean", "FOSS_ARTWORK", "true")
+        }
+    }
     signingConfigs {
         if (privateSigning != null) create("release") {
             storeFile = file(privateSigning.getProperty("storeFile"))

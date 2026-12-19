@@ -28,6 +28,8 @@ class AppRepository(private val context: Context) {
     val activeSession = MutableStateFlow<String?>(null)
     val logs = MutableStateFlow<List<String>>(emptyList())
     val work = MutableStateFlow<Set<String>>(emptySet())
+    private val pendingDownloadMutable = MutableStateFlow<Distro?>(null)
+    val pendingDownload = pendingDownloadMutable.asStateFlow()
     private val pendingLogs = ArrayDeque<String>()
     private var lastLogUpdate = 0L
 
@@ -79,7 +81,16 @@ class AppRepository(private val context: Context) {
             finally { work.update { it - key }; flushLogs(); syncService() }
         }
     }
-    fun download(d: Distro) = task("download:${d.id}") {
+    fun download(d: Distro) {
+        if ("download:${d.id}" !in work.value) pendingDownloadMutable.value = d
+    }
+    fun dismissDownload() { pendingDownloadMutable.value = null }
+    fun confirmDownload() {
+        val distro = pendingDownloadMutable.value ?: return
+        pendingDownloadMutable.value = null
+        startDownload(distro)
+    }
+    private fun startDownload(d: Distro) = task("download:${d.id}") {
         try { downloader.download(d) { t -> transferMutable.update { it + (d.id to t) } } }
         catch (e: TransferInterrupted) { transferMutable.update { it + (d.id to (it[d.id] ?: Transfer(TransferPhase.Paused)).copy(phase = if (e.paused) TransferPhase.Paused else TransferPhase.Cancelled)) } }
         catch (e: Exception) { transferMutable.update { it + (d.id to Transfer(TransferPhase.Failed, message = e.message.orEmpty())) }; throw e }

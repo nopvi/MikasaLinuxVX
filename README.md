@@ -2,7 +2,7 @@ MikasaLinuxVX is a native Kotlin and Jetpack Compose app for browsing, downloadi
 
 ## Preview
 
-Captured from the native app on Android 15. Select a screenshot to view it at full size.
+Captured from v1.0.1 on Android 15, before the new line icon. Select a screenshot to view it at full size.
 
 | Dashboard | Distro hub | Terminal |
 | :---: | :---: | :---: |
@@ -10,13 +10,15 @@ Captured from the native app on Android 15. Select a screenshot to view it at fu
 
 ## Install
 
-Download `MikasaLinuxVX-1.0.1.apk` and its checksum file from [Releases](https://github.com/nopvi/MikasaLinuxVX/releases/latest), then verify before installing:
+Download `MikasaLinuxVX-1.0.2.apk` and its checksum file from [Releases](https://github.com/nopvi/MikasaLinuxVX/releases/latest), then verify before installing:
 
 ```sh
-sha256sum -c MikasaLinuxVX-1.0.1.apk.sha256
+sha256sum -c MikasaLinuxVX-1.0.2.apk.sha256
 ```
 
 The release APK uses its own signing certificate. If you previously installed a debug build, back up your downloads before uninstalling it; installed containers in `/data/local/linux_rootfs` are kept separate from the app data.
+
+F-Droid packaging is in preparation; the app is not yet listed in the official repository. The `fdroid` flavor uses original GPL artwork and distro initials. Translated store descriptions and a proposed build recipe are included. See [F-Droid preparation](docs/FDROID.md) for validation and submission steps.
 
 ### Requirements
 
@@ -71,13 +73,19 @@ A foreground service keeps downloads, mounts, and terminal sessions alive across
 
 ## Building from Source
 
-Requires JDK 17, Android SDK 35, build-tools `35.0.0`, and NDK `27.2.12479018`. Set `ANDROID_HOME` or add `sdk.dir=...` to a local `local.properties`.
+Requires JDK 17 or 21, Android SDK 35, build-tools `35.0.0`, and NDK `27.2.12479018`. Set `ANDROID_HOME` or add `sdk.dir=...` to a local `local.properties`.
 
 ```sh
-./gradlew assembleDebug testDebugUnitTest lintDebug
+./gradlew :app:assembleStandardDebug :app:testStandardDebugUnitTest :terminal-emulator:testDebugUnitTest :app:lintStandardDebug
 ```
 
-Debug APK output: `app/build/outputs/apk/debug/app-debug.apk`.
+Debug APK output: `app/build/outputs/apk/standard/debug/app-standard-debug.apk`. The `standard` flavor keeps the reference artwork. The `fdroid` flavor uses an original abstract wallpaper, distro initials and licensed icons:
+
+```sh
+./gradlew :app:assembleFdroidRelease :app:testFdroidDebugUnitTest :app:lintFdroidRelease
+```
+
+Without private signing configuration, release APKs are unsigned for store signing. Set `MIKASA_SIGNING_PROPERTIES` to an external signing properties file to create an upstream signed release; keep that file and its keystore outside the repository.
 
 ## Project Layout
 

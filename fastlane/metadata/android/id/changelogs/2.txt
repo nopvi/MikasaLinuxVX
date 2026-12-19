@@ -1,0 +1,1 @@
+Menambahkan tombol Donasi di samping Telegram untuk membuka Saweria melalui browser. Tersedia label aksesibilitas bahasa Indonesia dan Inggris serta pesan ketika browser tidak tersedia.

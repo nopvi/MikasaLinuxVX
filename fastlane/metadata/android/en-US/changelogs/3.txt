@@ -1,0 +1,1 @@
+New line logo, adaptive launcher and themed icons. The F-Droid flavor uses an original wallpaper and distro initials. Rootfs downloads now ask for confirmation and explain that the software is outside F-Droid's review.

@@ -1,0 +1,23 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <title>MikasaLinuxVX abstract scarf wallpaper</title>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#2a172a"/>
+      <stop offset=".55" stop-color="#27121e"/>
+      <stop offset="1" stop-color="#100c17"/>
+    </linearGradient>
+    <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#9e476b" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#392137" stop-opacity=".15"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#background)" d="M0 0h1080v1920H0z"/>
+  <path fill="url(#ribbon)" d="M-100 100C300 250 430 630 980 710l200 290C500 930 240 540-100 480Z"/>
+  <path fill="#bd7394" opacity=".08" d="M-80 540C440 690 550 1000 1190 1110v180C570 1180 210 840-80 770Z"/>
+  <g fill="none" stroke="#d7a7c0" stroke-width="2" opacity=".12">
+    <circle cx="930" cy="290" r="300"/>
+    <circle cx="930" cy="290" r="365"/>
+    <path d="M-90 1340C260 1090 600 1180 1180 1550M-90 1410C260 1160 600 1250 1180 1620"/>
+  </g>
+</svg>

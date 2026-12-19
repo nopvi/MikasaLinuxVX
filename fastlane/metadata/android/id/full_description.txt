@@ -1,0 +1,16 @@
+Jelajahi, unduh, dan jalankan rootfs Linux di Android melalui antarmuka native dan terminal Canvas.
+
+Fitur:
+* Cari distro, saring berdasarkan keluarga, dan urutkan berdasarkan ukuran.
+* Jeda dan lanjutkan unduhan dengan informasi progres, kecepatan, dan ETA.
+* Periksa SHA-256 arsip dan isi tar sebelum ekstraksi.
+* Gunakan mount bersama antarsesi chroot dan lepas mount dalam urutan terbalik.
+* Buka beberapa PTY dengan warna ANSI, UTF-8, scrollback, seleksi teks, clipboard, pinch zoom, dan tombol tambahan.
+* Atur tampilan terang atau gelap, warna aksen, wallpaper, dan preferensi terminal.
+* Pilih antarmuka bahasa Indonesia atau Inggris.
+
+Akses root dan ARM64 diperlukan untuk memasang serta menjalankan rootfs Linux yang tersedia. Shell Android lokal dapat dipakai tanpa root. Memerlukan Android 8.0 atau lebih baru.
+
+Arsip rootfs berisi perangkat lunak Linux yang dapat dijalankan dan diunduh dari GitHub. Arsip ini berada di luar pemeriksaan F-Droid dan memerlukan konfirmasi sebelum diunduh. Kecocokan checksum katalog tidak berarti arsip sudah diperiksa F-Droid.
+
+Peluncur Phosh terhubung ke server Wayland atau Termux:X11 yang sudah berjalan. Paket desktop dan compositor harus dipasang secara terpisah.

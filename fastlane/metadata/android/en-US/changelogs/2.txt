@@ -1,0 +1,1 @@
+Added a Donate button next to Telegram, opening Saweria in the browser. Includes English and Indonesian accessibility labels and a message when no browser is available.

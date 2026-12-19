@@ -1,0 +1,1 @@
+Logo garis baru, launcher adaptif, dan ikon bertema. Varian F-Droid memakai wallpaper buatan sendiri dan inisial distro. Unduhan rootfs kini meminta konfirmasi dan menjelaskan bahwa perangkat lunaknya berada di luar pemeriksaan F-Droid.

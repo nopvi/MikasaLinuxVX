@@ -7,7 +7,6 @@ import android.util.Log
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.core.content.res.ResourcesCompat
-import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.github.luben.zstd.Zstd
@@ -45,6 +44,27 @@ class NativeAppTest {
         compose.onNodeWithText("Alpine Linux").performScrollTo().assertIsDisplayed()
         saveScreen("catalog")
     }
+    @Test fun rootfsDownloadCanBeCancelledBeforeItStarts() {
+        val repo = (compose.activity.application as MikasaApplication).repository
+        compose.onAllNodesWithText("Distros").onLast().performClick()
+        compose.onNodeWithContentDescription("Search distro, family, package manager…").performTextInput("alpine")
+        compose.onNodeWithContentDescription("Search distro, family, package manager…").performImeAction()
+        compose.onNodeWithText("Alpine Linux").performScrollTo()
+        compose.onNodeWithText("GET").performClick()
+        compose.onNodeWithText("Download rootfs?").assertIsDisplayed()
+        compose.runOnIdle {
+            assertFalse(repo.work.value.contains("download:alpine"))
+            assertNull(repo.transfers.value["alpine"])
+        }
+        saveScreen("download-consent")
+        compose.onNodeWithText("Cancel").performClick()
+        compose.onNodeWithText("Download rootfs?").assertDoesNotExist()
+        compose.runOnIdle {
+            assertNull(repo.pendingDownload.value)
+            assertFalse(repo.work.value.contains("download:alpine"))
+            assertNull(repo.transfers.value["alpine"])
+        }
+    }
     @Test fun nativePtyExecutesShellAndParsesOscTitle() {
         val repo = (compose.activity.application as MikasaApplication).repository
         compose.onNodeWithText("Terminal").performClick()
@@ -79,16 +99,26 @@ class NativeAppTest {
     }
     @Test fun vectorAssetsInflateWithFrameworkParser() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
+        if (BuildConfig.FOSS_ARTWORK) {
+            assertEquals(0, context.resources.getIdentifier("ic_debian", "drawable", context.packageName))
+            context.resources.openRawResource(R.drawable.mikasa_wallpaper).use {
+                val header = ByteArray(8)
+                assertEquals(8, it.read(header))
+                assertArrayEquals(byteArrayOf(0x89.toByte(), 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a), header)
+            }
+        }
         val bitmap = Bitmap.createBitmap(72, 72, Bitmap.Config.ARGB_8888)
         try {
-            for (field in R.drawable::class.java.declaredFields.filter { it.name.startsWith("ic_") }) {
-                val drawable = requireNotNull(ResourcesCompat.getDrawable(context.resources, field.getInt(null), context.theme)) { field.name }
+            val icons = R.drawable::class.java.declaredFields.filter { it.name.startsWith("ic_") }.map { it.name to it.getInt(null) } +
+                ("ic_launcher" to R.mipmap.ic_launcher)
+            for ((name, id) in icons) {
+                val drawable = requireNotNull(ResourcesCompat.getDrawable(context.resources, id, context.theme)) { name }
                 bitmap.eraseColor(android.graphics.Color.TRANSPARENT)
                 drawable.setBounds(0, 0, 72, 72)
                 drawable.draw(Canvas(bitmap))
                 val pixels = IntArray(72 * 72)
                 bitmap.getPixels(pixels, 0, 72, 0, 0, 72, 72)
-                assertTrue("Empty vector: ${field.name}", pixels.any { it ushr 24 != 0 })
+                assertTrue("Empty icon: $name", pixels.any { it ushr 24 != 0 })
             }
         } finally { bitmap.recycle() }
     }
@@ -96,7 +126,7 @@ class NativeAppTest {
         compose.waitForIdle()
         val instrumentation = InstrumentationRegistry.getInstrumentation()
         val directory = File(instrumentation.targetContext.getExternalFilesDir(null), "screenshots").apply { mkdirs() }
-        val bitmap = compose.onRoot().captureToImage().asAndroidBitmap()
+        val bitmap = requireNotNull(instrumentation.uiAutomation.takeScreenshot()) { "Cannot capture app windows" }
         File(directory, "$name.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
         bitmap.recycle()
     }

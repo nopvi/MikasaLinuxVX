@@ -10,14 +10,12 @@ from pathlib import Path
 from vector_paths import normalize_path
 
 ROOT = Path(__file__).resolve().parents[1]
-RES = ROOT / 'app/src/main/res'
+RES = ROOT / 'app/src/standard/res'
 ASSETS = ROOT / 'app/src/main/assets'
 for d in [RES / 'drawable', RES / 'drawable-nodpi', RES / 'font', ASSETS, ROOT / 'docs/reference']:
     d.mkdir(parents=True, exist_ok=True)
 local = ROOT / 'web_ref/index.html'
 html = local.read_text() if local.exists() else urllib.request.urlopen('https://nopvi.github.io/rootfs/').read().decode()
-images = re.findall(r'data:image/(\w+);base64,([A-Za-z0-9+/=]+)', html)
-(RES / 'drawable-nodpi/mikasa_logo.png').write_bytes(base64.b64decode(images[0][1]))
 wall = re.search(r'background-image:\s*url\("data:image/(\w+);base64,([A-Za-z0-9+/=]+)', html)
 ext = 'jpg' if wall[1] in ['jpeg', 'jpg'] else wall[1]
 (RES / f'drawable-nodpi/mikasa_wallpaper.{ext}').write_bytes(base64.b64decode(wall[2]))
@@ -54,4 +52,4 @@ css = re.sub(r'data:image/[^;]+;base64,[A-Za-z0-9+/=]+', 'mikasa_wallpaper', css
     'release': manifest['release_tag'], 'font_stack': ['SF Pro Display', 'SF Pro Text', 'Inter', 'Segoe UI', 'Roboto'],
     'wallpaper_position': 'center 18%', 'distro_icons': list(svgs),
 }, indent=2) + '\n')
-print(f'Imported {len(svgs)} vectors, {len(manifest["distros"])} distributions, logo and wallpaper')
+print(f'Imported {len(svgs)} vectors, {len(manifest["distros"])} distributions and wallpaper')

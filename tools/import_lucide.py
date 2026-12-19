@@ -7,7 +7,7 @@ import xml.etree.ElementTree as ET
 from vector_paths import normalize_path, points_path, rectangle_path
 
 root = Path(__file__).resolve().parents[1]
-icons = 'sun moon menu github download link refresh-cw shield-check copy x search layout-grid list package terminal monitor keyboard clipboard plus settings house info circle image layers wrench cpu globe arrow-up-right hand-heart'.split()
+icons = 'sun moon menu github download link refresh-cw shield-check copy x search layout-grid list package terminal monitor keyboard clipboard plus settings house info circle image layers wrench cpu globe arrow-up-right hand-heart send'.split()
 def convert(name):
     data = urlopen(f'https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/{name}.svg').read()
     svg = ET.fromstring(data)

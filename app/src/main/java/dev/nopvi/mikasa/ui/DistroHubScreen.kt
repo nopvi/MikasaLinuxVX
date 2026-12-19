@@ -19,6 +19,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import dev.nopvi.mikasa.data.*
+import dev.nopvi.mikasa.BuildConfig
 import dev.nopvi.mikasa.engine.TransferPhase
 import dev.nopvi.mikasa.ui.theme.*
 
@@ -41,7 +42,8 @@ fun DistroHubScreen(repo: AppRepository, details: (Distro) -> Unit, terminal: ()
     LazyVerticalGrid(columns = if (table) GridCells.Fixed(1) else GridCells.Adaptive(300.dp),
         contentPadding = PaddingValues(16.dp), horizontalArrangement = Arrangement.spacedBy(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         item(span = { GridItemSpan(maxLineSpan) }) {
-            SectionTitle("Distros", tr("Official vector marks · DNS preset 8.8.8.8 / 1.1.1.1", "Ikon vektor resmi · DNS 8.8.8.8 / 1.1.1.1"),
+            SectionTitle("Distros", if (BuildConfig.FOSS_ARTWORK) tr("Distro initials · DNS preset 8.8.8.8 / 1.1.1.1", "Inisial distro · DNS 8.8.8.8 / 1.1.1.1")
+                else tr("Official vector marks · DNS preset 8.8.8.8 / 1.1.1.1", "Ikon vektor resmi · DNS 8.8.8.8 / 1.1.1.1"),
                 action = { Txt(tr("${filtered.size} of ${catalog.distros.size}", "${filtered.size} dari ${catalog.distros.size}"), size = 12, color = c.muted) })
         }
         item(span = { GridItemSpan(maxLineSpan) }) {
@@ -110,6 +112,23 @@ fun DistroHubScreen(repo: AppRepository, details: (Distro) -> Unit, terminal: ()
 }
 
 fun downloadSnippet(d: Distro) = "curl -fSLO \"${d.url}\"\ncurl -fSLO \"${d.url}.sha256\"\nsha256sum -c \"${d.filename}.sha256\""
+
+@Composable
+fun RootfsDownloadConfirmation(d: Distro, confirm: () -> Unit, dismiss: () -> Unit) {
+    val c = LocalWebColors.current
+    Dialog(onDismissRequest = dismiss) {
+        Glass(Modifier.fillMaxWidth().heightIn(max = 520.dp).verticalScroll(rememberScrollState()), radius = 28f, padding = 24) {
+            Txt(tr("Download rootfs?", "Unduh rootfs?"), size = 22, weight = FontWeight.Bold)
+            Txt("${d.meta.label} · ${mb(d.bytes)}", color = c.gold, weight = FontWeight.SemiBold)
+            Txt(tr("This downloads a Linux rootfs from GitHub. It contains executable software that F-Droid has not reviewed. The SHA-256 check verifies it against the catalog.",
+                "Ini akan mengunduh rootfs Linux dari GitHub. Isinya berupa perangkat lunak yang dapat dijalankan dan belum diperiksa F-Droid. Pemeriksaan SHA-256 mencocokkannya dengan katalog."), color = c.muted)
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Pill(tr("Cancel", "Batal"), Modifier.weight(1f), onClick = dismiss)
+                Pill(tr("Download", "Unduh"), Modifier.weight(1f), primary = true, onClick = confirm)
+            }
+        }
+    }
+}
 
 @Composable
 fun DistroDetails(d: Distro, repo: AppRepository, dismiss: () -> Unit) {

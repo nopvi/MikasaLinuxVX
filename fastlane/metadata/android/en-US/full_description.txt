@@ -1,0 +1,16 @@
+Browse, download and run Linux rootfs images on Android with a native interface and Canvas terminal.
+
+Features:
+* Search the distribution catalog, filter by family and sort by size.
+* Pause and resume downloads with progress, speed and ETA.
+* Check archive SHA-256 values and inspect tar entries before extraction.
+* Share mounts between chroot sessions and unmount in reverse order.
+* Use multiple PTYs, ANSI colors, UTF-8, scrollback, selection, clipboard, pinch zoom and extra keys.
+* Configure light and dark appearance, accent colors, wallpaper and terminal preferences.
+* Use the interface in English or Indonesian.
+
+Root access and ARM64 are required to install and run the published Linux rootfs images. A local Android shell is available without root. Android 8.0 or later is required.
+
+Rootfs archives contain executable Linux software downloaded from GitHub. These archives are outside F-Droid's review and require explicit confirmation before downloading. Matching a catalog checksum does not mean F-Droid has reviewed the archive.
+
+The Phosh launcher connects to an existing Wayland or Termux:X11 server. Desktop packages and a compositor must be installed separately.

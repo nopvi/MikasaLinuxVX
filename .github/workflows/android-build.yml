@@ -13,6 +13,12 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [standard, fdroid]
+    env:
+      MIKASA_VARIANT: ${{ matrix.variant }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -29,37 +35,44 @@ jobs:
       - name: Build APK and verify
         run: |
           python3 -m unittest discover -s tools -p 'test_*.py'
-          ./gradlew assembleDebug :app:assembleDebugAndroidTest testDebugUnitTest lintDebug --stacktrace
+          variant_task="${MIKASA_VARIANT^}"
+          ./gradlew ":app:assemble${variant_task}Debug" ":app:assemble${variant_task}DebugAndroidTest" ":app:test${variant_task}DebugUnitTest" :terminal-emulator:testDebugUnitTest ":app:lint${variant_task}Debug" --stacktrace
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: verification-reports
+          name: verification-reports-${{ matrix.variant }}
           path: |
             **/build/reports/tests/
-            **/build/reports/lint-results-debug.html
+            **/build/reports/lint-results-*.html
       - uses: actions/upload-artifact@v4
         with:
-          name: MikasaLinuxVX-debug
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: MikasaLinuxVX-${{ matrix.variant }}-debug
+          path: app/build/outputs/apk/${{ matrix.variant }}/debug/app-${{ matrix.variant }}-debug.apk
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
-          name: MikasaLinuxVX-test
-          path: app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+          name: MikasaLinuxVX-${{ matrix.variant }}-test
+          path: app/build/outputs/apk/androidTest/${{ matrix.variant }}/debug/app-${{ matrix.variant }}-debug-androidTest.apk
           if-no-files-found: error
   device-check:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [standard, fdroid]
+    env:
+      MIKASA_VARIANT: ${{ matrix.variant }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: MikasaLinuxVX-debug
+          name: MikasaLinuxVX-${{ matrix.variant }}-debug
           path: device-apks/app
       - uses: actions/download-artifact@v4
         with:
-          name: MikasaLinuxVX-test
+          name: MikasaLinuxVX-${{ matrix.variant }}-test
           path: device-apks/test
       - name: Enable KVM access
         run: |
@@ -77,5 +90,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: native-device-results
+          name: native-device-results-${{ matrix.variant }}
           path: device-results/
