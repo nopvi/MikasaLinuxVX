@@ -1,25 +1,3 @@
-&lt;div align=&quot;center&quot;&gt;
-  &lt;img src=&quot;app/src/main/res/drawable-nodpi/mikasa_logo.png&quot; alt=&quot;MikasaLinuxVX&quot; width=&quot;88&quot; /&gt;
-  &lt;h1&gt;MikasaLinuxVX&lt;/h1&gt;
-  &lt;p&gt;Native Android chroot manager and PTY terminal for ARM64 Linux rootfs images.&lt;/p&gt;
-  &lt;p&gt;
-    &lt;a href=&quot;https://github.com/nopvi/MikasaLinuxVX/releases/latest&quot;&gt;&lt;img src=&quot;https://img.shields.io/github/v/release/nopvi/MikasaLinuxVX?style=flat-square&amp;color=e11d48&amp;label=release&quot; alt=&quot;Release&quot; /&gt;&lt;/a&gt;
-    &lt;a href=&quot;https://github.com/nopvi/MikasaLinuxVX/actions/workflows/android-build.yml&quot;&gt;&lt;img src=&quot;https://img.shields.io/github/actions/workflow/status/nopvi/MikasaLinuxVX/android-build.yml?branch=main&amp;style=flat-square&amp;label=ci&quot; alt=&quot;CI&quot; /&gt;&lt;/a&gt;
-    &lt;img src=&quot;https://img.shields.io/badge/Android-8.0%2B_(API_26--35)-3ddc84?style=flat-square&quot; alt=&quot;Android 8.0+&quot; /&gt;
-    &lt;img src=&quot;https://img.shields.io/badge/ABI-arm64--v8a_%7C_x86__64-27272a?style=flat-square&quot; alt=&quot;ABI&quot; /&gt;
-    &lt;a href=&quot;LICENSE&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/license-GPLv3-52525b?style=flat-square&quot; alt=&quot;GPL-3.0&quot; /&gt;&lt;/a&gt;
-  &lt;/p&gt;
-  &lt;p&gt;
-    &lt;a href=&quot;https://github.com/nopvi/MikasaLinuxVX/releases/latest&quot;&gt;Download APK&lt;/a&gt;
-    &amp;nbsp;&amp;middot;&amp;nbsp;
-    &lt;a href=&quot;https://nopvi.github.io/rootfs/&quot;&gt;Rootfs Catalog&lt;/a&gt;
-    &amp;nbsp;&amp;middot;&amp;nbsp;
-    &lt;a href=&quot;docs/releases/1.0.0.md&quot;&gt;Release Notes&lt;/a&gt;
-    &amp;nbsp;&amp;middot;&amp;nbsp;
-    &lt;a href=&quot;https://t.me/anothernopV&quot;&gt;Telegram&lt;/a&gt;
-  &lt;/p&gt;
-&lt;/div&gt;
-
 MikasaLinuxVX is a native Kotlin and Jetpack Compose app for browsing, downloading, verifying, and running Linux distributions from the [nopvi/rootfs](https://www.google.com/search?q=https%3A%2F%2Fnopvi.github.io%2Frootfs%2F) catalog inside a chroot on Android. There is no WebView. Terminal rendering runs on an Android Canvas backed by Termux's VT/ANSI parser and a JNI PTY.
 
 ## Install
