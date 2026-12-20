@@ -1,4 +1,4 @@
-MikasaLinuxVX is a native Kotlin and Jetpack Compose app for browsing, downloading, verifying, and running Linux distributions from the [nopvi/rootfs](https://www.google.com/search?q=https%3A%2F%2Fnopvi.github.io%2Frootfs%2F) catalog inside a chroot on Android. There is no WebView. Terminal rendering runs on an Android Canvas backed by Termux's VT/ANSI parser and a JNI PTY.
+MikasaLinuxVX is a native Kotlin and Jetpack Compose app for browsing, downloading, verifying, and running Linux distributions from the [nopvi/rootfs](https://nopvi.github.io/rootfs/) catalog inside a chroot on Android. There is no WebView. Terminal rendering runs on an Android Canvas backed by Termux's VT/ANSI parser and a JNI PTY.
 
 ## Preview
 
@@ -103,12 +103,12 @@ third_party/         # upstream licenses and notices
 
 ## Verification & Status
 
-GitHub Actions (`Android build`) runs Python converter tests, debug build, unit tests, lint, and an Android 35 emulator instrumentation job covering UI, PTY output, OSC titles, Zstandard decoding, vector rendering, and rooted mount/unmount reuse checks. See [docs/VALIDATION.md](https://www.google.com/search?q=docs%2FVALIDATION.md) for details.
+GitHub Actions (`Android build`) runs Python converter tests, debug build, unit tests, lint, and an Android 35 emulator instrumentation job covering UI, PTY output, OSC titles, Zstandard decoding, vector rendering, and rooted mount/unmount reuse checks. See [docs/VALIDATION.md](docs/VALIDATION.md) for details.
 
 Full ARM64 chroot and Phosh sessions on physical devices still require hardware validation across kernels and SELinux policies.
 
 ## License
 
-MikasaLinuxVX is licensed under **GPL-3.0-only**. See [LICENSE](https://www.google.com/search?q=LICENSE) and [LICENSE.md](https://www.google.com/search?q=LICENSE.md).
+MikasaLinuxVX is licensed under **GPL-3.0-only**. See [LICENSE](LICENSE) and [LICENSE.md](LICENSE.md).
 
-Third-party code, fonts, and artwork keep their original licenses and ownership — see [third\_party/NOTICE.md](https://www.google.com/search?q=third_party%2FNOTICE.md) for Termux, JetBrains Mono (OFL), Lucide (ISC), Commons Compress, XZ, zstd-jni, OkHttp, and distro logo attributions.
+Third-party code, fonts, and artwork keep their original licenses and ownership — see [third\_party/NOTICE.md](third_party/NOTICE.md) for Termux, JetBrains Mono (OFL), Lucide (ISC), Commons Compress, XZ, zstd-jni, OkHttp, and distro logo attributions.
